@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Инструкторы | Автошкола "ПРОдвижение" Красноярск</title>
+    <meta name="description" content="Опытные инструкторы по вождению в Красноярске. Категории B и A, индивидуальный подход, высокий процент сдачи экзаменов. Выбери своего инструктора!">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1A2C3E;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(2px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            background: #E83C2E;
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            box-shadow: 0 8px 14px rgba(232, 60, 46, 0.2);
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #1A2C3E;
+        }
+
+        .logo span {
+            color: #E83C2E;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #1F2A40;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #E83C2E;
+        }
+
+        .btn-header {
+            background: #E83C2E;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-header:hover {
+            background: #c02c1f;
+            transform: scale(1.02);
+        }
+
+        /* Hero Section */
+        .hero-instructors {
+            background: linear-gradient(135deg, #1A2C3E 0%, #2C3E50 100%);
+            padding: 60px 0 80px;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-instructors h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .hero-instructors p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb {
+            margin-top: 24px;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: white;
+        }
+
+        /* Stats */
+        .stats-section {
+            padding: 40px 0;
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-card {
+            padding: 20px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #E83C2E;
+        }
+
+        .stat-label {
+            color: #64748b;
+            margin-top: 8px;
+        }
+
+        /* Instructors Grid */
+        .instructors-section {
+            padding: 60px 0 80px;
+        }
+
+        .instructors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 32px;
+        }
+
+        .instructor-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+        }
+
+        .instructor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 24px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .instructor-header {
+            background: linear-gradient(135deg, #E83C2E 0%, #c02c1f 100%);
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .instructor-photo {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            margin: 0 auto;
+            background: white;
+        }
+
+        .instructor-name {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: white;
+            margin-top: 16px;
+        }
+
+        .instructor-position {
+            color: rgba(255,255,255,0.9);
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+
+        .instructor-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(4px);
+            padding: 6px 12px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .instructor-info {
+            padding: 24px;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .info-row i {
+            width: 24px;
+            color: #E83C2E;
+            font-size: 1.1rem;
+        }
+
+        .rating {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        .stars {
+            color: #FFB800;
+        }
+
+        .success-rate {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        .cars-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 16px 0;
+        }
+
+        .car-tag {
+            background: #f1f5f9;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .category-tag {
+            background: #FFF0ED;
+            color: #E83C2E;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .achievements-list {
+            list-style: none;
+            margin: 16px 0;
+        }
+
+        .achievements-list li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+        }
+
+        .achievements-list i {
+            color: #E83C2E;
+        }
+
+        .schedule {
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 16px;
+            margin: 16px 0;
+            font-size: 0.85rem;
+        }
+
+        .btn-enroll {
+            background: #E83C2E;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+        }
+
+        .btn-enroll:hover {
+            background: #c02c1f;
+            transform: translateY(-2px);
+        }
+
+        /* Testimonials */
+        .testimonials-section {
+            background: linear-gradient(120deg, #FEF5F1, #FFF8F4);
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.3rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .section-sub {
+            text-align: center;
+            color: #5E6F8D;
+            max-width: 680px;
+            margin: 0 auto 48px;
+            font-size: 1.1rem;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 28px;
+            padding: 24px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
+        }
+
+        .testimonial-stars {
+            color: #FFB800;
+            margin-bottom: 12px;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin: 16px 0;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            margin-top: 12px;
+        }
+
+        .testimonial-instructor {
+            font-size: 0.85rem;
+            color: #E83C2E;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: #0F2027;
+            padding: 60px 0;
+            color: white;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+
+        .btn-outline {
+            border: 2px solid white;
+            color: white;
+            background: transparent;
+            padding: 12px 32px;
+            border-radius: 48px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.2s;
+            display: inline-block;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: #E83C2E;
+        }
+
+        .cta-buttons {
+            margin-top: 32px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 500px;
+            width: 90%;
+            padding: 32px;
+            border-radius: 32px;
+            position: relative;
+        }
+
+        .modal-content h3 {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+        }
+
+        .modal-content input,
+        .modal-content select,
+        .modal-content textarea {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #94a3b8;
+        }
+
+        /* Footer */
+        footer {
+            background: #0b161c;
+            padding: 40px 0;
+            color: #b0c4ce;
+        }
+
+        .footer-flex {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-instructors h1 {
+                font-size: 2rem;
+            }
+            .instructors-grid {
+                grid-template-columns: 1fr;
+            }
+            .navbar {
+                flex-direction: column;
+                gap: 16px;
+            }
+            .nav-links {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="navbar">
+            <a href="index.html" class="logo">
+                <div class="logo-icon"><i class="fas fa-car"></i></div>
+                <h1>Автошкола <span>ПРОдвижение</span></h1>
+            </a>
+            <ul class="nav-links">
+                <li><a href="courses.php">Курсы</a></li>
+                <li><a href="features.php">Преимущества</a></li>
+                <li><a href="instructors.php" class="active">Инструкторы</a></li>
+                <li><a href="reviews.php">Отзывы</a></li>
+                <li><a href="contacts.php">Контакты</a></li>
+            </ul>
+            <button class="btn-header" id="openModalBtn">+7 (391) 222-33-44</button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="hero-instructors">
+        <div class="container">
+            <h1>Наши инструкторы</h1>
+            <p>Профессионалы с многолетним опытом, которые помогут вам стать уверенным водителем</p>
+            <div class="breadcrumb">
+                <a href="index.php">Главная</a> / <span>Инструкторы</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">Опытных инструкторов</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">97%</div>
+                    <div class="stat-label">Средний процент сдачи</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">1921</div>
+                    <div class="stat-label">Выпускников</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Лет средний стаж</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="instructors-section">
+        <div class="container">
+            <div class="instructors-grid" id="instructorsGrid">
+                <!-- Instructors will be injected by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials-section" id="reviews">
+        <div class="container">
+            <h2 class="section-title">Отзывы об инструкторах</h2>
+            <p class="section-sub">Что говорят наши выпускники о занятиях с нашими инструкторами</p>
+            <div class="testimonials-grid" id="testimonialsGrid">
+                <!-- Testimonials will be injected by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="contacts">
+        <div class="container">
+            <h2>Выберите своего инструктора</h2>
+            <p>Запишитесь на пробное занятие и начните обучение уже сегодня</p>
+            <div class="cta-buttons">
+                <button class="btn-header" id="consultBtn" style="background: white; color: #E83C2E;">Получить консультацию</button>
+                <a href="courses.php" class="btn-outline">Выбрать курс</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container footer-flex">
+        <div>
+            <div class="logo-icon" style="background:#E83C2E; display: inline-flex; margin-bottom: 12px;"><i class="fas fa-car"></i></div>
+            <p>© 2025 Автошкола "ПРОдвижение"<br>Красноярск, ул. Ленина, 152</p>
+        </div>
+        <div>
+            <h4>Навигация</h4>
+            <ul style="list-style: none; margin-top: 8px;">
+                <li><a href="index.html" style="color:#b0c4ce; text-decoration: none;">Главная</a></li>
+                <li><a href="courses.php" style="color:#b0c4ce; text-decoration: none;">Курсы</a></li>
+                <li><a href="instructors.php" style="color:#b0c4ce; text-decoration: none;">Инструкторы</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Контакты</h4>
+            <p><i class="fas fa-phone"></i> +7 (391) 222-33-44</p>
+            <p><i class="fab fa-whatsapp"></i> +7 (923) 111-22-33</p>
+            <p><i class="fab fa-telegram"></i> @avtoshkola_kras</p>
+        </div>
+    </div>
+</footer>
+
+<div id="enrollModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <i class="fas fa-chalkboard-user" style="font-size: 48px; color: #E83C2E;"></i>
+        <h3>Запись к инструктору</h3>
+        <p id="modalInstructorName" style="color: #E83C2E; font-weight: 600; margin-bottom: 16px;"></p>
+        <form id="enrollForm">
+            <input type="text" placeholder="Ваше имя" required>
+            <input type="tel" placeholder="+7 (___) ___-__-__" required>
+            <select required>
+                <option value="">Выберите удобное время</option>
+                <option>09:00 - 12:00</option>
+                <option>12:00 - 15:00</option>
+                <option>15:00 - 18:00</option>
+                <option>18:00 - 21:00</option>
+            </select>
+            <textarea rows="3" placeholder="Комментарий (необязательно)"></textarea>
+            <button type="submit" class="btn-enroll" style="background: #E83C2E;">Отправить заявку</button>
+        </form>
+        <p style="font-size: 0.8rem; color: #94a3b8; margin-top: 16px;">Мы свяжемся с вами в течение 15 минут</p>
+    </div>
+</div>
+
+<script>
+    // Instructors data (converted from PHP)
+    const instructorsData = [
+        {
+            id: 1,
+            name: 'Алексей Степанов',
+            position: 'Старший инструктор',
+            experience: 12,
+            age: 38,
+            specialization: 'Городское вождение, экстремальное вождение',
+            cars: ['KIA Rio (АКПП)', 'Hyundai Solaris (МКПП)'],
+            categories: ['B', 'B+'],
+            rating: 4.9,
+            reviews_count: 287,
+            description: 'Профессиональный автоинструктор с многолетним стажем. Специализируется на подготовке водителей к сложным городским условиям. Автор собственной методики обучения, которая позволяет ученикам быстро адаптироваться в плотном городском трафике.',
+            achievements: [
+                'Сертифицированный инструктор по контраварийному вождению',
+                'Участник чемпионатов по автокроссу',
+                'Лучший инструктор Красноярска 2023'
+            ],
+            photo: 'https://randomuser.me/api/portraits/men/32.jpg',
+            schedule: 'Пн-Ср-Пт: 09:00-18:00, Вт-Чт: 12:00-21:00',
+            success_rate: 98
+        },
+        {
+            id: 2,
+            name: 'Елена Власова',
+            position: 'Инструктор-психолог',
+            experience: 8,
+            age: 34,
+            specialization: 'Обучение с нуля, работа с тревожными учениками',
+            cars: ['KIA Rio (АКПП)', 'Volkswagen Polo (АКПП)'],
+            categories: ['B', 'A'],
+            rating: 4.95,
+            reviews_count: 342,
+            description: 'Деликатный подход к обучению, помощь в преодолении страха вождения. Имеет высшее психологическое образование, что позволяет найти индивидуальный подход к каждому ученику. Особенно эффективна в работе с начинающими водителями.',
+            achievements: [
+                'Кандидат психологических наук',
+                'Автор курса "Вождение без страха"',
+                'Лучший женский инструктор года'
+            ],
+            photo: 'https://randomuser.me/api/portraits/women/68.jpg',
+            schedule: 'Вт-Сб: 10:00-19:00',
+            success_rate: 99
+        },
+        {
+            id: 3,
+            name: 'Дмитрий Орлов',
+            position: 'Инструктор-эксперт',
+            experience: 15,
+            age: 42,
+            specialization: 'Подготовка к экзаменам, вождение в сложных условиях',
+            cars: ['Lada Vesta (МКПП)', 'Hyundai Solaris (МКПП)', 'KIA Rio (АКПП)'],
+            categories: ['B', 'C', 'Мото'],
+            rating: 4.88,
+            reviews_count: 415,
+            description: 'Мастер спорта по автомобильному многоборью. Знает все экзаменационные маршруты ГИБДД Красноярска. Высокий процент успешной сдачи экзаменов с первого раза. Специализируется на подготовке к экзаменам и обучении вождению в сложных погодных условиях.',
+            achievements: [
+                'Мастер спорта по автокроссу',
+                'Эксперт ГИБДД по оценке навыков вождения',
+                'Преподаватель года 2022'
+            ],
+            photo: 'https://randomuser.me/api/portraits/men/45.jpg',
+            schedule: 'Пн-Пт: 08:00-20:00, Сб: 10:00-16:00',
+            success_rate: 97
+        },
+        {
+            id: 4,
+            name: 'Игорь Кузнецов',
+            position: 'Инструктор по категории A',
+            experience: 10,
+            age: 36,
+            specialization: 'Обучение на мотоцикле, спортивное вождение',
+            cars: ['BMW G 310 R', 'Yamaha MT-07', 'Kawasaki Z650'],
+            categories: ['A', 'A1'],
+            rating: 4.92,
+            reviews_count: 156,
+            description: 'Профессиональный мотогонщик и инструктор. Обучает безопасному управлению мотоциклом, правильному положению в поворотах, экстренному торможению. Предоставляет полную экипировку для занятий.',
+            achievements: [
+                'Чемпион Красноярского края по мотокроссу',
+                'Сертифицированный инструктор мотошколы BMW',
+                'Участник международных соревнований'
+            ],
+            photo: 'https://randomuser.me/api/portraits/men/52.jpg',
+            schedule: 'Ср-Вс: 11:00-19:00',
+            success_rate: 96
+        },
+        {
+            id: 5,
+            name: 'Мария Соколова',
+            position: 'Инструктор-теоретик',
+            experience: 7,
+            age: 31,
+            specialization: 'Теория ПДД, подготовка к теоретическому экзамену',
+            cars: [],
+            categories: ['B', 'A', 'Мото'],
+            rating: 4.96,
+            reviews_count: 523,
+            description: 'Автор уникальной методики запоминания ПДД. Помогает подготовиться к теоретическому экзамену в ГИБДД с первого раза. Проводит интерактивные занятия с разбором сложных ситуаций на дороге.',
+            achievements: [
+                'Разработчик мобильного приложения "ПДД на 5"',
+                'Лектор по безопасности дорожного движения',
+                '100% успешной сдачи теории среди учеников'
+            ],
+            photo: 'https://randomuser.me/api/portraits/women/44.jpg',
+            schedule: 'Пн-Пт: 14:00-21:00',
+            success_rate: 100
+        },
+        {
+            id: 6,
+            name: 'Сергей Морозов',
+            position: 'Инструктор по автодрому',
+            experience: 9,
+            age: 35,
+            specialization: 'Отработка элементов на автодроме, парковка',
+            cars: ['KIA Rio (МКПП)', 'Hyundai Solaris (АКПП)'],
+            categories: ['B'],
+            rating: 4.85,
+            reviews_count: 198,
+            description: 'Специализируется на отработке всех элементов автодрома. Помогает освоить параллельную парковку, въезд в бокс, развороты в ограниченном пространстве. Проводит дополнительные занятия по совершенствованию навыков парковки.',
+            achievements: [
+                'Чемпион по фигурному вождению',
+                'Автор курса "Легкая парковка"',
+                'Тренер по автодрому'
+            ],
+            photo: 'https://media.istockphoto.com/id/155360935/ru/фото/портрет-мужчины.jpg?s=612x612&w=0&k=20&c=FjQuq0KMe70NLKTKkjs8sK9bzRmzDOWVaeNMWVaQ_NQ=',
+            schedule: 'Пн-Ср-Пт: 09:00-18:00, Сб: 10:00-15:00',
+            success_rate: 95
+        }
+    ];
+
+    // Testimonials data
+    const testimonialsData = [
+        {
+            name: 'Дарья Смирнова',
+            instructor: 'Алексей Степанов',
+            text: 'Отличный инструктор! Алексей очень терпеливо объясняет, всегда спокоен. Благодаря ему сдала город с первого раза. Очень рекомендую!',
+            rating: 5,
+            date: '2025-02-15'
+        },
+        {
+            name: 'Михаил Попов',
+            instructor: 'Елена Власова',
+            text: 'Елена - настоящий профессионал и психолог! Я очень боялся садиться за руль, но она помогла мне преодолеть страх. Теперь вожу уверенно. Спасибо огромное!',
+            rating: 5,
+            date: '2025-02-10'
+        },
+        {
+            name: 'Константин Лебедев',
+            instructor: 'Дмитрий Орлов',
+            text: 'Дмитрий - супер инструктор! Знает все тонкости экзаменационных маршрутов, подготовил меня отлично. Сдал с первого раза!',
+            rating: 5,
+            date: '2025-02-05'
+        },
+        {
+            name: 'Алексей Воронов',
+            instructor: 'Игорь Кузнецов',
+            text: 'Лучший инструктор по мотоциклам! Игорь научил меня не просто ездить, а чувствовать мотоцикл. Занятия проходят на высшем уровне. Рекомендую!',
+            rating: 5,
+            date: '2025-01-28'
+        },
+        {
+            name: 'Ольга Новикова',
+            instructor: 'Мария Соколова',
+            text: 'Мария - прекрасный преподаватель теории! Всегда понятно и интересно объясняет. Благодаря её методике я сдала теорию на 100%!',
+            rating: 5,
+            date: '2025-01-20'
+        }
+    ];
+
+    // Render instructors
+    function renderInstructors() {
+        const grid = document.getElementById('instructorsGrid');
+        let html = '';
+        
+        instructorsData.forEach(instructor => {
+            const firstName = instructor.name.split(' ')[0];
+            
+            // Cars HTML
+            let carsHtml = '';
+            if (instructor.cars && instructor.cars.length > 0) {
+                carsHtml = `<div class="info-row">
+                    <i class="fas fa-car"></i>
+                    <div class="cars-list">`;
+                instructor.cars.forEach(car => {
+                    carsHtml += `<span class="car-tag">${car}</span>`;
+                });
+                carsHtml += `</div></div>`;
+            }
+            
+            // Categories HTML
+            let categoriesHtml = `<div class="info-row">
+                <i class="fas fa-tag"></i>
+                <div class="cars-list">`;
+            instructor.categories.forEach(cat => {
+                categoriesHtml += `<span class="category-tag">Кат. ${cat}</span>`;
+            });
+            categoriesHtml += `</div></div>`;
+            
+            // Achievements HTML
+            let achievementsHtml = '<ul class="achievements-list">';
+            instructor.achievements.forEach(ach => {
+                achievementsHtml += `<li><i class="fas fa-trophy"></i> ${ach}</li>`;
+            });
+            achievementsHtml += '</ul>';
+            
+            html += `
+                <div class="instructor-card">
+                    <div class="instructor-header">
+                        <img src="${instructor.photo}" alt="${instructor.name}" class="instructor-photo" onerror="this.src='https://randomuser.me/api/portraits/men/1.jpg'">
+                        <div class="instructor-badge">
+                            <i class="fas fa-star"></i> ${instructor.rating}
+                        </div>
+                        <h3 class="instructor-name">${instructor.name}</h3>
+                        <div class="instructor-position">${instructor.position}</div>
+                    </div>
+                    <div class="instructor-info">
+                        <div class="info-row">
+                            <i class="fas fa-clock"></i>
+                            <span>Стаж ${instructor.experience} лет</span>
+                            <span class="success-rate"><i class="fas fa-chart-line"></i> ${instructor.success_rate}% сдачи</span>
+                        </div>
+                        
+                        ${categoriesHtml}
+                        ${carsHtml}
+                        
+                        <p style="color: #475569; margin: 16px 0; line-height: 1.5;">${instructor.description}</p>
+                        
+                        ${achievementsHtml}
+                        
+                        <div class="schedule">
+                            <i class="fas fa-calendar-alt"></i> ${instructor.schedule}
+                        </div>
+                        
+                        <button class="btn-enroll" data-instructor="${instructor.name}">
+                            Записаться к ${firstName}
+                        </button>
+                    </div>
+                </div>
+            `;
+        });
+        
+        grid.innerHTML = html;
+        
+        // Attach event listeners to enroll buttons
+        document.querySelectorAll('.btn-enroll').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const instructorName = btn.getAttribute('data-instructor');
+                showModal(instructorName);
+            });
+        });
+    }
+    
+    // Render testimonials
+    function renderTestimonials() {
+        const grid = document.getElementById('testimonialsGrid');
+        let html = '';
+        
+        testimonialsData.forEach(testimonial => {
+            let starsHtml = '';
+            for (let i = 0; i < testimonial.rating; i++) {
+                starsHtml += '<i class="fas fa-star"></i>';
+            }
+            
+            html += `
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        ${starsHtml}
+                    </div>
+                    <p class="testimonial-text">"${testimonial.text}"</p>
+                    <div class="testimonial-author">— ${testimonial.name}</div>
+                    <div class="testimonial-instructor">Инструктор: ${testimonial.instructor}</div>
+                </div>
+            `;
+        });
+        
+        grid.innerHTML = html;
+    }
+    
+    // Modal handling
+    const modal = document.getElementById('enrollModal');
+    const modalInstructorName = document.getElementById('modalInstructorName');
+    
+    function showModal(instructorName = null) {
+        if (instructorName) {
+            modalInstructorName.innerHTML = `Инструктор: ${instructorName}`;
+        } else {
+            modalInstructorName.innerHTML = 'Выберите удобного инструктора';
+        }
+        modal.style.display = 'flex';
+    }
+    
+    function hideModal() {
+        modal.style.display = 'none';
+    }
+    
+    // Event listeners for modal
+    const openModalBtn = document.getElementById('openModalBtn');
+    const consultBtn = document.getElementById('consultBtn');
+    
+    if (openModalBtn) openModalBtn.addEventListener('click', () => showModal());
+    if (consultBtn) consultBtn.addEventListener('click', () => showModal());
+    
+    document.querySelectorAll('.close-modal').forEach(close => {
+        close.addEventListener('click', hideModal);
+    });
+    
+    window.addEventListener('click', (e) => {
+        if (e.target === modal) hideModal();
+    });
+    
+    // Form submission
+    const enrollForm = document.getElementById('enrollForm');
+    if (enrollForm) {
+        enrollForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('✅ Заявка отправлена! Наш менеджер свяжется с вами.');
+            hideModal();
+            enrollForm.reset();
+        });
+    }
+    
+    // Initialize page
+    renderInstructors();
+    renderTestimonials();
+</script>
+</body>
+</html>
